@@ -1,69 +1,55 @@
-# Remotion video
+# Vídeos em Remotion
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Projeto para criar vídeos e imagens com [Remotion 4](https://www.remotion.dev/docs/the-fundamentals).
+A composição `MyComp`, em `src/Composition.tsx`, é o modelo inicial e ainda está
+vazia: a renderização funciona, mas o resultado não tem conteúdo visual.
 
-Welcome to your Remotion project!
+## Instalação
 
-## Commands
-
-**Install Dependencies**
+Execute os comandos dentro da pasta `remotion-videos`:
 
 ```console
-npm i --loglevel=error
-```
-
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Navegador para renderização em rede restrita
-
-O Remotion renderiza cada quadro em um Chrome Headless Shell, que costuma ser
-baixado automaticamente na primeira renderização. Quando a rede bloqueia esse
-download (como ocorre em alguns ambientes de nuvem), o script abaixo obtém a
-mesma versão testada a partir do repositório oficial do Google e informa o
-comando `export` a ser executado:
-
-```console
+npm ci
 bash scripts/instalar-navegador.sh
 ```
 
-Depois de exportar `REMOTION_BROWSER_EXECUTABLE`, os comandos `npx remotion render`
-e `npx remotion still` passam a usar esse navegador (ver `remotion.config.ts`).
+O segundo comando instala o navegador que o Remotion usa para renderizar cada
+quadro. Repita-o sempre que a pasta `node_modules` for recriada (por exemplo, em
+uma nova sessão na nuvem ou após `npm ci`) e depois de atualizar o Remotion.
 
-## Docs
+## Uso
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+| Objetivo                                   | Comando                                                  |
+| ------------------------------------------ | -------------------------------------------------------- |
+| Abrir o estúdio de edição                  | `npm run dev`                                            |
+| Renderizar o vídeo                         | `npx remotion render MyComp out/video.mp4`               |
+| Renderizar um trecho curto (quadros 0 a 9) | `npx remotion render MyComp out/trecho.mp4 --frames=0-9` |
+| Renderizar uma imagem                      | `npx remotion still MyComp out/imagem.png`               |
+| Verificar o código                         | `npm run lint`                                           |
+| Atualizar o Remotion                       | `npx remotion upgrade`                                   |
 
-## Help
+Os arquivos gerados em `out/` não são enviados ao Git.
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+## Navegador para renderização
 
-## Issues
+O script tenta primeiro o download padrão do Remotion. Quando a rede bloqueia
+esse servidor, como ocorre em alguns ambientes de nuvem, ele obtém a mesma versão
+do Chrome Headless Shell no repositório oficial do Google. Essa alternativa está
+disponível apenas para Linux x86_64.
 
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+O arquivo `remotion.config.ts` escolhe o navegador nesta ordem:
 
-## License
+1. o caminho definido em `REMOTION_BROWSER_EXECUTABLE`, se a variável existir;
+2. o navegador obtido pelo script no repositório do Google;
+3. o navegador padrão do Remotion, baixado automaticamente quando necessário.
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Não é preciso definir a variável. Ela serve apenas para usar outro navegador:
+
+```console
+export REMOTION_BROWSER_EXECUTABLE="/caminho/para/chrome-headless-shell"
+```
+
+## Licença
+
+O Remotion exige licença comercial para algumas organizações. Consulte os
+[termos de uso](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
