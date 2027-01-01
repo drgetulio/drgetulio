@@ -20,14 +20,17 @@ const fontes = [
     style: "italic",
   },
   { family: sans, arquivo: "instrument-sans-latin-400-normal", weight: "400" },
+  { family: sans, arquivo: "instrument-sans-latin-500-normal", weight: "500" },
   { family: sans, arquivo: "instrument-sans-latin-600-normal", weight: "600" },
   { family: mono, arquivo: "geist-mono-latin-500-normal", weight: "500" },
 ];
 
-for (const { arquivo, ...fonte } of fontes) {
-  // loadFont segura a renderização até a fonte estar pronta e a cancela se falhar.
-  void loadFont({ ...fonte, url: staticFile(`fontes/${arquivo}.woff2`) });
-}
+// loadFont segura a renderização até a fonte estar pronta e a cancela se falhar.
+export const fontesProntas = Promise.all(
+  fontes.map(({ arquivo, ...fonte }) =>
+    loadFont({ ...fonte, url: staticFile(`fontes/${arquivo}.woff2`) }),
+  ),
+);
 
 export const cores = {
   fundo: "#1c1329",
