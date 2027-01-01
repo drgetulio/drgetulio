@@ -5,17 +5,30 @@
  * All configuration options: https://remotion.dev/docs/config
  */
 
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { Config } from "@remotion/cli/config";
+import { VERSION } from "remotion/version";
 
 Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
 
-// Em redes que bloqueiam o download automático do navegador, defina
-// REMOTION_BROWSER_EXECUTABLE com o caminho de um Chrome Headless Shell local
-// (veja scripts/instalar-navegador.sh). Sem a variável, o Remotion baixa o
-// navegador sozinho na primeira renderização.
+// Ordem de escolha do navegador:
+// 1. REMOTION_BROWSER_EXECUTABLE, quando definida;
+// 2. o navegador instalado por scripts/instalar-navegador.sh, se existir para
+//    a versão atual do Remotion;
+// 3. o comportamento padrão do Remotion, que baixa o navegador sozinho.
+// O caminho abaixo deve ser igual ao definido no script.
+const navegadorDoScript = path.resolve(
+  "node_modules/.remotion/navegador-alternativo",
+  VERSION,
+  "chrome-headless-shell-linux64/chrome-headless-shell",
+);
+
 if (process.env.REMOTION_BROWSER_EXECUTABLE) {
   Config.setBrowserExecutable(process.env.REMOTION_BROWSER_EXECUTABLE);
+} else if (existsSync(navegadorDoScript)) {
+  Config.setBrowserExecutable(navegadorDoScript);
 }
