@@ -10,9 +10,16 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/layout-utils": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/motion-blur": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "@remotion/zod-types": "4.0.550",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.550"
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.550",
@@ -25,6 +32,8 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
+    "render:vinheta": "remotion render Vinheta13Curso out/vinheta-13-curso.mp4 --crf=16 --color-space=bt709",
+    "render:medicina": "remotion render Medicina2027 out/medicina-2027.mp4 --crf=17 --color-space=bt709 --audio-bitrate=256k --concurrency=4",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },
